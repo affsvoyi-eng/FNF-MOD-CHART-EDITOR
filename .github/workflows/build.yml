@@ -22,7 +22,7 @@ on:
 
 jobs:
   build-windows:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
 
@@ -117,4 +117,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FNFModchartEditor-Windows
-          path: export/
+          path: export/windows/bin/
