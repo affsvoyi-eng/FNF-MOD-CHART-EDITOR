@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project>
+
+    <meta title="FNF Modchart Editor"/>
+
+    <app main="Main"/>
+
+    <source path="source"/>
+
+    <assets path="assets"/>
+
+    <haxelib name="flixel"/>
+    <haxelib name="flixel-addons"/>
+    <haxelib name="flixel-ui"/>
+
+</project>
