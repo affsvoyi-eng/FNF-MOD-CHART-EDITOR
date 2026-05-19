@@ -109,4 +109,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: FNFModchartEditor-Windows
-          path: export/windows/bin/
+          path: export/release/windows/bin/
