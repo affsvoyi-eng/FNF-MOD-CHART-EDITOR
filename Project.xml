@@ -1,13 +1,57 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <project>
 
-    <meta title="FNF Modchart Editor"/>
+    <!-- ================================= -->
+    <!-- META -->
+    <!-- ================================= -->
 
-    <app main="Main"/>
+    <meta
+        title="FNF Modchart Editor"
+        package="Editor"
+        version="1.0.0"
+        company="Github"
+    />
+
+    <!-- ================================= -->
+    <!-- WINDOW -->
+    <!-- ================================= -->
+
+    <window
+        width="1280"
+        height="720"
+        fps="60"
+        background="#000000"
+        hardware="true"
+        resizable="true"
+        vsync="true"
+    />
+
+    <!-- ================================= -->
+    <!-- APP -->
+    <!-- ================================= -->
+
+    <app
+        main="Main"
+        path="export"
+        file="FNFModchartEditor"
+    />
+
+    <!-- ================================= -->
+    <!-- SOURCE -->
+    <!-- ================================= -->
 
     <source path="source"/>
 
+    <!-- ================================= -->
+    <!-- ASSETS -->
+    <!-- ================================= -->
+
     <assets path="assets"/>
+
+    <!-- ================================= -->
+    <!-- HAXELIBS -->
+    <!-- ================================= -->
 
     <haxelib name="flixel"/>
     <haxelib name="flixel-addons"/>
