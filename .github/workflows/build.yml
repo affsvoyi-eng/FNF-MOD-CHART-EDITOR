@@ -99,7 +99,7 @@ jobs:
 
       - name: Build Project
         run: |
-          lime build windows
+          haxelib run lime build windows
 
       # =====================================
       # UPLOAD BUILD
