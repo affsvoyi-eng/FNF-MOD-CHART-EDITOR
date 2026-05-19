@@ -105,9 +105,9 @@ jobs:
       # SHOW EXPORT FILES
       # =====================================
 
-      - name: Show Export Folder
-        run: |
-          find export
+     # - name: Show Export Folder
+        #run: |
+         # find export
 
       # =====================================
       # UPLOAD ARTIFACT
