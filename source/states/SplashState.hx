@@ -1,3 +1,7 @@
+// ==========================================
+// FIXED SplashState.hx
+// ==========================================
+
 package states;
 
 import flixel.system.FlxSplash;
@@ -11,8 +15,7 @@ class SplashState extends FlxSplash
     {
         super.create();
 
-        duration = 4;
-        fadeColor = 0xFF000000;
+        // removed invalid duration/fadeColor
     }
 
     override public function update(elapsed:Float):Void
