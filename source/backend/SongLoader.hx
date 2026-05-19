@@ -1,8 +1,13 @@
+// ==========================================
+// FIXED SongLoader.hx
+// ==========================================
+
 package backend;
 
 import openfl.net.FileReference;
 import openfl.events.Event;
 import openfl.events.IOErrorEvent;
+import openfl.media.Sound;
 
 import flixel.sound.FlxSound;
 import flixel.FlxG;
@@ -14,6 +19,10 @@ class SongLoader
 
     static var instFile:FileReference;
     static var voicesFile:FileReference;
+
+    // =====================================
+    // LOAD INST
+    // =====================================
 
     public static function loadInst()
     {
@@ -40,11 +49,13 @@ class SongLoader
             Event.COMPLETE,
             function(_)
             {
-                var bytes = instFile.data;
+                var sound = Sound.fromFile(
+                    instFile.name
+                );
 
                 inst = new FlxSound();
 
-                inst.loadEmbedded(bytes);
+                inst.loadEmbedded(sound);
 
                 FlxG.sound.list.add(inst);
 
@@ -52,6 +63,10 @@ class SongLoader
             }
         );
     }
+
+    // =====================================
+    // LOAD VOICES
+    // =====================================
 
     public static function loadVoices()
     {
@@ -78,11 +93,13 @@ class SongLoader
             Event.COMPLETE,
             function(_)
             {
-                var bytes = voicesFile.data;
+                var sound = Sound.fromFile(
+                    voicesFile.name
+                );
 
                 voices = new FlxSound();
 
-                voices.loadEmbedded(bytes);
+                voices.loadEmbedded(sound);
 
                 FlxG.sound.list.add(voices);
 
@@ -90,6 +107,10 @@ class SongLoader
             }
         );
     }
+
+    // =====================================
+    // PLAY
+    // =====================================
 
     public static function play()
     {
@@ -100,6 +121,10 @@ class SongLoader
             voices.play();
     }
 
+    // =====================================
+    // PAUSE
+    // =====================================
+
     public static function pause()
     {
         if(inst != null)
@@ -108,6 +133,10 @@ class SongLoader
         if(voices != null)
             voices.pause();
     }
+
+    // =====================================
+    // ERROR
+    // =====================================
 
     static function onError(e:IOErrorEvent)
     {
