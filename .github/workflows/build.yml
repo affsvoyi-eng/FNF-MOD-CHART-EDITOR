@@ -1,0 +1,112 @@
+name: Build FNF Modchart Editor
+
+on:
+
+  # =====================================
+  # MANUAL PUSH
+  # =====================================
+
+  workflow_dispatch:
+
+  # =====================================
+  # AUTO PUSH
+  # =====================================
+
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-windows:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # =====================================
+      # CHECKOUT
+      # =====================================
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # =====================================
+      # SETUP HAXE
+      # =====================================
+
+      - name: Setup Haxe
+        uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.3.6
+
+      # =====================================
+      # HAXELIB SETUP
+      # =====================================
+
+      - name: Setup Haxelib
+        run: |
+          mkdir -p ./haxelib
+          haxelib setup ./haxelib
+
+      # =====================================
+      # CACHE
+      # =====================================
+
+      - name: Cache Haxelib
+        uses: actions/cache@v4
+        with:
+          path: |
+            ./haxelib
+            ~/.cache/haxelib
+          key: haxelib-${{ runner.os }}-${{ hashFiles('Project.xml') }}
+          restore-keys: |
+            haxelib-${{ runner.os }}-
+
+      # =====================================
+      # SETUP LIME
+      # =====================================
+
+      - name: Setup Lime
+        run: |
+          haxelib install lime --quiet
+          haxelib run lime setup
+
+      # =====================================
+      # SETUP OPENFL
+      # =====================================
+
+      - name: Setup OpenFL
+        run: |
+          haxelib install openfl --quiet
+          haxelib run openfl setup
+
+      # =====================================
+      # INSTALL HAXEFLIXEL
+      # =====================================
+
+      - name: Install HaxeFlixel
+        run: |
+          haxelib install flixel --quiet
+          haxelib install flixel-addons --quiet
+          haxelib install flixel-ui --quiet
+
+      # =====================================
+      # BUILD
+      # =====================================
+
+      - name: Build Project
+        run: |
+          lime build windows
+
+      # =====================================
+      # UPLOAD BUILD
+      # =====================================
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FNFModchartEditor-Windows
+          path: export/**/windows/
