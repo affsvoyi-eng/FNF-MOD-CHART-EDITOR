@@ -3,13 +3,13 @@ name: Build FNF Modchart Editor
 on:
 
   # =====================================
-  # MANUAL PUSH
+  # MANUAL RUN
   # =====================================
 
   workflow_dispatch:
 
   # =====================================
-  # AUTO PUSH
+  # AUTO BUILD
   # =====================================
 
   push:
@@ -66,25 +66,25 @@ jobs:
             haxelib-${{ runner.os }}-
 
       # =====================================
-      # SETUP LIME
+      # INSTALL LIME
       # =====================================
 
-      - name: Setup Lime
+      - name: Install Lime
         run: |
           haxelib install lime --quiet
           haxelib run lime setup
 
       # =====================================
-      # SETUP OPENFL
+      # INSTALL OPENFL
       # =====================================
 
-      - name: Setup OpenFL
+      - name: Install OpenFL
         run: |
           haxelib install openfl --quiet
           haxelib run openfl setup
 
       # =====================================
-      # INSTALL HAXEFLIXEL
+      # INSTALL FLIXEL
       # =====================================
 
       - name: Install HaxeFlixel
@@ -102,11 +102,19 @@ jobs:
           haxelib run lime build windows
 
       # =====================================
-      # UPLOAD BUILD
+      # SHOW EXPORT FILES
+      # =====================================
+
+      - name: Show Export Folder
+        run: |
+          find export
+
+      # =====================================
+      # UPLOAD ARTIFACT
       # =====================================
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
           name: FNFModchartEditor-Windows
-          path: export/release/windows/bin/
+          path: export/
